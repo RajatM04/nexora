@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora Labs | Engineering Digital Excellence</title>
+  <meta name="description"
+    content="Nexora Labs builds high-performance web, mobile, and AI systems for ambitious brands. Immersive, scalable software experiences powered by modern technology." />
+
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body class="bg-black text-white antialiased overflow-x-hidden">
+  <!-- Visual Ornaments -->
+  <div class="noise"></div>
+  <div id="hero-bg-canvas"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="overflow-hidden">
+      <h1 class="loader-text font-black italic">NEXORA</h1>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-header">
+        <h2 class="text-4xl md:text-5xl font-black italic">Let's Build</h2>
+        <p class="text-zinc-500 mt-2 uppercase tracking-widest text-xs">Start a Conversation</p>
+      </div>
+      <form id="contact-form" class="modal-form">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <div class="file-upload-wrapper">
+          <label for="resume-upload" class="file-upload-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Upload Resume (Optional)</span>
+          </label>
+          <input type="file" id="resume-upload" name="resume" class="hidden-file-input">
+        </div>
+        <textarea name="message" placeholder="Tell us about your project or role interest" rows="4" required></textarea>
+        <button type="submit" class="btn-primary w-full">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Scroll Container -->
+  <main id="main-content">
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-logo">NEXORA</div>
+
+      <div class="nav-links desktop-only">
+        <a href="#work" class="nav-link" data-scroll-to="#work">Work</a>
+        <a href="#about" class="nav-link" data-scroll-to="#about">About</a>
+        <a href="#services" class="nav-link" data-scroll-to="#services">Services</a>
+        <a href="#internship" class="nav-link" data-scroll-to="#internship">Internship</a>
+        <a href="#contact" class="nav-link" data-scroll-to="#contact">Contact</a>
+      </div>
+
+      <div class="nav-right desktop-only">
+        <button class="magnetic nav-cta open-modal" data-strength="20">
+          Get in touch
+        </button>
+      </div>
+
+      <!-- Mobile Button -->
+      <button class="mobile-menu-toggle">
+        <div class="line"></div>
+        <div class="line"></div>
+      </button>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-nav-overlay">
+        <div class="mobile-nav-links">
+          <a href="#work" data-scroll-to="#work">Work</a>
+          <a href="#about" data-scroll-to="#about">About</a>
+          <a href="#services" data-scroll-to="#services">Services</a>
+          <a href="#internship" data-scroll-to="#internship">Internship</a>
+          <a href="#contact" data-scroll-to="#contact">Contact</a>
+          <button class="btn-primary open-modal" style="margin-top: 2rem;">Start a Project</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="line-reveal">Engineering</span> <br>
+          <span class="line-reveal gradient-text">Digital Excellence</span>
+        </h1>
+        <p class="hero-subline">
+          We design immersive, scalable software experiences powered by modern technology and experimental design.
+        </p>
+        <div class="hero-btns">
+          <button class="magnetic btn-primary" data-strength="30" data-scroll-to="#work">
+            Explore Work
+          </button>
+          <button class="magnetic btn-secondary open-modal mobile-only" data-strength="30">
+            Start a Project
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container grid-2">
+        <div class="about-main">
+          <span class="section-label">The Vision —</span>
+          <h2 class="reveal-text">
+            Nexora Labs builds high-performance systems for ambitious brands and forward-thinking studios.
+          </h2>
+        </div>
+        <div class="about-secondary">
+          <p class="reveal-para">
+            We believe software should be an experience. Our studio combines engineering rigour with experimental
+            aesthetics to create products that define the digital future.
+          </p>
+          <div class="divider"></div>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-num" data-count="15">0+</span>
+              <span class="stat-label">Global Clients</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="100">0%</span>
+              <span class="stat-label">Delivery Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-header">
+        <span class="section-label">Expertise —</span>
+        <h2 class="section-title italic">Capabilities</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card magnetic" data-strength="15">
+          <div class="service-num">01</div>
+          <h3 class="service-name">Web Engineering</h3>
+          <p class="service-desc">Scalable, high-performance web applications built with modern architectural patterns.
+          </p>
+        </div>
+        <div class="service-card magnetic" data-strength="15">
+          <div class="service-num">02</div>
+          <h3 class="service-name">Mobile Products</h3>
+          <p class="service-desc">Immersive mobile experiences that push the boundaries of native performance.</p>
+        </div>
+        <div class="service-card magnetic" data-strength="15">
+          <div class="service-num">03</div>
+          <h3 class="service-name">AI / ML Systems</h3>
+          <p class="service-desc">Integrating intelligent systems and predictive analytics into production environments.
+          </p>
+        </div>
+        <div class="service-card magnetic" data-strength="15">
+          <div class="service-num">04</div>
+          <h3 class="service-name">Cloud Architecture</h3>
+          <p class="service-desc">Robust cloud infrastructure and multi-tenant SaaS architectures designed for scale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship -->
+    <section id="internship">
+      <div class="container overflow-hidden">
+        <div class="intern-intro">
+          <span class="section-label reveal-stagger">Founders Program —</span>
+          <h2 class="intern-hero-text">
+            <span class="reveal-line">Building</span><br>
+            <span class="reveal-line gradient-text">Modern Innovators.</span>
+          </h2>
+          <p class="intern-statement reveal-para">
+            We’re not offering internships. <br>
+            <span class="text-white">We’re building future founders, engineers, and innovators.</span>
+          </p>
+        </div>
+
+        <div class="internship-roles">
+          <div class="intern-role-row magnetic hover-reveal" data-strength="10">
+            <div class="role-index">01</div>
+            <h3 class="role-name">Frontend Specialist</h3>
+            <div class="role-dash"></div>
+            <div class="role-meta">Visual Engineering</div>
+          </div>
+          <div class="intern-role-row magnetic hover-reveal" data-strength="10">
+            <div class="role-index">02</div>
+            <h3 class="role-name">Backend Engineer</h3>
+            <div class="role-dash"></div>
+            <div class="role-meta">System Architecture</div>
+          </div>
+          <div class="intern-role-row magnetic hover-reveal" data-strength="10">
+            <div class="role-index">03</div>
+            <h3 class="role-name">AI / ML Researcher</h3>
+            <div class="role-dash"></div>
+            <div class="role-meta">Intelligent Systems</div>
+          </div>
+        </div>
+
+        <div class="gain-section">
+          <h2 class="gain-title">What You’ll Gain</h2>
+          <div class="gain-grid">
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
+                  </path>
+                  <path
+                    d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+                  </path>
+                  <path d="M9 12H4s.55-3.03 2-4.5a2.09 2.09 0 0 1 3.01 0"></path>
+                  <path d="M15 15v5c-1.47 1.45-4.5 2-4.5 2s.55-3.03 2-4.5a2.09 2.09 0 0 1 3.01 0"></path>
+                </svg></span>
+              <h4 class="gain-label">Real-World Exposure</h4>
+              <p class="gain-desc">Work on live production-level projects — not dummy assignments.</p>
+            </div>
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12s4.48 10 10 10c2.25 0 4.33-.74 6-2l-1.63-1.63A7.9 7.9 0 1 1 12 4a7.9 7.9 0 0 1 8 8c0 .88-.36 1.68-.94 2.27a1.8 1.8 0 0 1-2.54 0">
+                  </path>
+                  <path d="M12 8a4 4 0 1 0 4 4"></path>
+                </svg></span>
+              <h4 class="gain-label">Mentorship & Architecture</h4>
+              <p class="gain-desc">Learn how scalable systems are designed from scratch.</p>
+            </div>
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg></span>
+              <h4 class="gain-label">Certifications</h4>
+              <p class="gain-desc">Official internship certification from Nexora Labs.</p>
+            </div>
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg></span>
+              <h4 class="gain-label">Incentives</h4>
+              <p class="gain-desc">Top performers receive stipends or project bonuses.</p>
+            </div>
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg></span>
+              <h4 class="gain-label">Startup DNA</h4>
+              <p class="gain-desc">Understand how real product studios operate.</p>
+            </div>
+            <div class="gain-item">
+              <span class="gain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z">
+                  </path>
+                </svg></span>
+              <h4 class="gain-label">Portfolio Focus</h4>
+              <p class="gain-desc">Build work you can proudly showcase.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="intern-final-cta text-center">
+          <button class="magnetic btn-primary open-modal" data-strength="30">Join the Collective</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer" style="height: 4rem;"></div>
+    <section id="process" class="process-horizontal">
+      <div class="horizontal-scroll-container">
+        <div class="horizontal-scroll-wrapper">
+          <div class="process-intro">
+            <span class="section-label">Method —</span>
+            <h2 class="section-title italic">Process</h2>
+          </div>
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Strategy</h3>
+            <p class="step-desc">Deep analysis of objectives and technical landscape defining the roadmap.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Design</h3>
+            <p class="step-desc">Experimental aesthetics met with functional precision crafted journey.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Dev</h3>
+            <p class="step-desc">Agile engineering with focus on modularity and future-proof tech stack.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Launch</h3>
+            <p class="step-desc">Seamless deployment and integration management for a flawless impression.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work">
+      <div class="section-header">
+        <span class="section-label">Selected —</span>
+        <h2 class="section-title italic">Case Studies</h2>
+      </div>
+
+      <div class="project-list">
+        <div class="project-item">
+          <div class="project-thumb">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop"
+              alt="Cyber AI" class="project-img">
+            <div class="project-overlay">
+              <span class="badge">NeuralVoice AI</span>
+            </div>
+          </div>
+          <span class="project-cat">AI / Interaction</span>
+          <h3 class="project-title">NeuralVoice</h3>
+        </div>
+        <div class="project-item">
+          <div class="project-thumb">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop"
+              alt="Cloud Network" class="project-img">
+            <div class="project-overlay">
+              <span class="badge">SaaS Evolution</span>
+            </div>
+          </div>
+          <span class="project-cat">SaaS / Infrastructure</span>
+          <h3 class="project-title">Flux Analytics</h3>
+        </div>
+      </div>
+    </section>
+    <!-- Work Culture -->
+    <section id="culture">
+      <div class="container overflow-hidden">
+        <div class="section-header text-center">
+          <span class="section-label reveal-stagger">Studio DNA —</span>
+          <h2 class="culture-hero-text">How We Work</h2>
+          <p class="culture-subtext reveal-para">Built for builders. Designed for growth.</p>
+        </div>
+
+        <div class="culture-rows">
+          <div class="culture-row reveal-up">
+            <div class="row-header">
+              <span class="row-index">01</span>
+              <h3 class="row-phrase">Remote-First Collaboration</h3>
+            </div>
+            <p class="row-sub">Work from anywhere. Deliver everywhere.</p>
+          </div>
+          <div class="culture-row reveal-up">
+            <div class="row-header">
+              <span class="row-index">02</span>
+              <h3 class="row-phrase">Fast Execution Cycles</h3>
+            </div>
+            <p class="row-sub">We prioritize shipping over overthinking.</p>
+          </div>
+          <div class="culture-row reveal-up">
+            <div class="row-header">
+              <span class="row-index">03</span>
+              <h3 class="row-phrase">Performance-Driven Culture</h3>
+            </div>
+            <p class="row-sub">Impact matters more than hours logged.</p>
+          </div>
+          <div class="culture-row reveal-up">
+            <div class="row-header">
+              <span class="row-index">04</span>
+              <h3 class="row-phrase">Direct Founder Mentorship</h3>
+            </div>
+            <p class="row-sub">Work closely with leadership. Learn how real products are built.</p>
+          </div>
+          <div class="culture-row reveal-up">
+            <div class="row-header">
+              <span class="row-index">05</span>
+              <h3 class="row-phrase">Zero Micromanagement</h3>
+            </div>
+            <p class="row-sub">Ownership over tasks. Freedom with responsibility.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label reveal-stagger">Clarity —</span>
+          <h2 class="section-title italic">Questions. Answered.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal-up">
+            <div class="faq-question">
+              <span class="faq-num">/01</span>
+              <h3 class="faq-q-text">Is this paid?</h3>
+              <div class="faq-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="faq-answer">
+              <p>Performance-based incentives are available for top performers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-up">
+            <div class="faq-question">
+              <span class="faq-num">/02</span>
+              <h3 class="faq-q-text">Is it remote?</h3>
+              <div class="faq-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="faq-answer">
+              <p>Yes. We operate in a remote-first environment.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-up">
+            <div class="faq-question">
+              <span class="faq-num">/03</span>
+              <h3 class="faq-q-text">Duration?</h3>
+              <div class="faq-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="faq-answer">
+              <p>8–12 weeks depending on contribution and performance.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal-up">
+            <div class="faq-question">
+              <span class="faq-num">/04</span>
+              <h3 class="faq-q-text">Will I get a certificate?</h3>
+              <div class="faq-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="faq-answer">
+              <p>Yes. An official studio certification is provided upon completion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="cta-section">
+      <h2 class="cta-title">
+        Ready to Start <br> <span class="gradient-text italic">Your Project?</span>
+      </h2>
+      <button class="magnetic cta-btn open-modal" data-strength="50">
+        <span>Get in Touch</span>
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-copy">&copy; 2026 Nexora Labs.</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">LinkedIn</a>
+        <a href="#" class="footer-link">Twitter</a>
+
+      </div>
+     
+    </footer>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
